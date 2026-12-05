@@ -1,0 +1,11 @@
+[project]
+name = "self-healing-context"
+version = "0.1.0"
+description = "DSPy experiments in prompt optimization, self-healing workflows, and evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dotenv>=0.9.9",
+    "dspy>=3.5.0",
+    "pandas>=3.1.2",
+]
