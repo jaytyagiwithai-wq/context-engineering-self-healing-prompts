@@ -1,0 +1,38 @@
+# Context Engineering: Self-Healing Prompts
+
+Small DSPy experiments for improving LLM task behavior with examples, evaluation, and prompt optimization. The repository collects learning code rather than a production-ready service.
+
+## Experiments
+
+- `dspy/main.py` builds a billing decision task, evaluates it against examples, and uses GEPA to optimize the DSPy program.
+- `dspy/react.py` demonstrates a ReAct agent that can look up a customer account before deciding.
+- `dspy/stacking.py` routes a request to either a policy-only predictor or an account lookup agent.
+- `dspy/rlm.py` sketches a long-history task with DSPy's RLM module; it still needs an `account_history` fixture before it can run.
+- `text/main.py` compares a text humanizer with an AI-text detector and evaluates the result against a small CSV dataset.
+- `ai_detector/` contains a saved DSPy program and its dependency metadata.
+
+These are independent experiments. Some make live model calls, and the RLM example is intentionally incomplete; do not treat their scores as a general measure of model quality.
+
+## Run locally
+
+Requires Python 3.11 and `uv`.
+
+```bash
+uv sync
+```
+
+Create `.env` from `.env.example` and add your OpenAI API key. Keep `.env` private; it is ignored by Git.
+
+Run an experiment from the repository root:
+
+```bash
+uv run python dspy/react.py
+uv run python dspy/main.py
+uv run python text/main.py
+```
+
+The scripts call the configured OpenAI models and can incur API charges. The text experiment reads `text/examples.csv` relative to its own file, so it does not depend on a particular machine's folder path.
+
+## Notes
+
+DSPy optimizers use the examples and metric supplied to them to search for a better program. The quality of the result depends on the quality and coverage of the examples and evaluation set. The current examples are small and intended for learning.
