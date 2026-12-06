@@ -30,9 +30,22 @@ rlm = dspy.RLM(
     max_llm_calls=4
 )
 
+# Synthetic history: most events are routine; the final entries contain the
+# evidence needed to decide this request. This makes the example self-contained.
+account_history = [
+    f"Historical event {event_id}: routine monthly account review completed."
+    for event_id in range(1, 601)
+]
+account_history.extend(
+    [
+        "June 12: the service outage for customer C-204 was verified.",
+        "June monthly uptime for customer C-204 was 99.5%.",
+    ]
+)
+
 result = rlm(
     request="Customer C-204 asks for a credit for the June outage.",
-    account_history=account_history,  # 603 account events
+    account_history=account_history,
     policy=(
         "Approve an outage credit when the outage is verified and monthly "
         "uptime is below 99.9%.")
