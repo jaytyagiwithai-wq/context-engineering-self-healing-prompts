@@ -9,9 +9,11 @@ Small DSPy experiments for improving LLM task behavior with examples, evaluation
 - `dspy/stacking.py` routes a request to either a policy-only predictor or an account lookup agent.
 - `dspy/rlm.py` sketches a long-history task with DSPy's RLM module; it still needs an `account_history` fixture before it can run.
 - `text/main.py` compares a text humanizer with an AI-text detector and evaluates the result against a small CSV dataset.
+- `dataset_strats/manual.py` explores support-ticket routing and keeps reviewed boundary cases as DSPy examples.
+- `evaluation/weighted_scoring.py` scores marketing copy against a weighted rubric and returns a normalized score from 0 to 1.
 - `ai_detector/` contains a saved DSPy program and its dependency metadata.
 
-These are independent experiments. Some make live model calls, and the RLM example is intentionally incomplete; do not treat their scores as a general measure of model quality.
+These are independent experiments. Some make live model calls; the RLM example uses synthetic account events. Do not treat the small datasets or scores as a general measure of model quality.
 
 ## Run locally
 
