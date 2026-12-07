@@ -1,0 +1,86 @@
+{
+  "generate_query.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Generate a targeted web search query from the user's question.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "The user's orignal question"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Query:",
+          "description": "A concise, targeted web search query"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "followup_query.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Analyze existing search results and generate a follow-up\nquery to find missing information needed to answer the question",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "The orignal question that needs to be answered"
+        },
+        {
+          "prefix": "Context:",
+          "description": "Information retrieved from the initial web search"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Followup Query:",
+          "description": "A targeted followup search query that retrieves missing information"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "synthesize.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Answer the original question using the provided search evidence.\nDo not invent facts unsupported by the evidence.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "The original user question"
+        },
+        {
+          "prefix": "Context:",
+          "description": "Combined evidence from all web searches"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Answer:",
+          "description": "A comprehensive answer grounded in the provided evidence"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
