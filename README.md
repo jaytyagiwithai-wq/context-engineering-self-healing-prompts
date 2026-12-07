@@ -11,6 +11,8 @@ Small DSPy experiments for improving LLM task behavior with examples, evaluation
 - `text/main.py` compares a text humanizer with an AI-text detector and evaluates the result against a small CSV dataset.
 - `dataset_strats/manual.py` explores support-ticket routing and keeps reviewed boundary cases as DSPy examples.
 - `evaluation/weighted_scoring.py` scores marketing copy against a weighted rubric and returns a normalized score from 0 to 1.
+- `multihop/qa.py` runs a two-hop web search workflow and includes a trace-aware metric for GEPA feedback.
+- `multi_hop_search_optimization/` contains the saved DSPy program and metadata used by that workflow.
 - `ai_detector/` contains a saved DSPy program and its dependency metadata.
 
 These are independent experiments. Some make live model calls; the RLM example uses synthetic account events. Do not treat the small datasets or scores as a general measure of model quality.
@@ -23,7 +25,7 @@ Requires Python 3.11 and `uv`.
 uv sync
 ```
 
-Create `.env` from `.env.example` and add your OpenAI API key. Keep `.env` private; it is ignored by Git.
+Create `.env` from `.env.example` and add your OpenAI and Tavily API keys. Keep `.env` private; it is ignored by Git.
 
 Run an experiment from the repository root:
 
@@ -31,9 +33,10 @@ Run an experiment from the repository root:
 uv run python dspy/react.py
 uv run python dspy/main.py
 uv run python text/main.py
+uv run python multihop/qa.py
 ```
 
-The scripts call the configured OpenAI models and can incur API charges. The text experiment reads `text/examples.csv` relative to its own file, so it does not depend on a particular machine's folder path.
+The scripts call configured OpenAI and Tavily services and can incur API charges. The multihop example also downloads a sentence-transformer model on first run. The text experiment reads `text/examples.csv` relative to its own file, so it does not depend on a particular machine's folder path.
 
 ## Notes
 
