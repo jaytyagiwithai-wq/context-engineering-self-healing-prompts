@@ -16,6 +16,8 @@ Small DSPy experiments for improving LLM task behavior with examples, evaluation
 - `agent/main.py` demonstrates ReAct with mock knowledge-base and order tools plus a restricted arithmetic tool.
 - `real_world_use_cases/marketing_content.py` compares baseline and optimized style-aware content generation with a judge metric.
 - `real_world_use_cases/social_media_sent.py` trains a sentiment classifier on positive, negative, and neutral examples.
+- `real_world_use_cases/news_research_summarier.py` decomposes a news topic, researches queries in parallel with Tavily, synthesizes a sourced brief, and evaluates an optimized pipeline.
+- `real_world_use_cases/financial_analysis.py` demonstrates a DSPy ProgramOfThought analysis over caller-supplied financial data. It does not fetch market data or provide investment advice.
 - `ai_detector/` contains a saved DSPy program and its dependency metadata.
 
 These are independent experiments. Some make live model calls; the RLM example uses synthetic account events. Do not treat the small datasets or scores as a general measure of model quality.
@@ -40,9 +42,11 @@ uv run python multihop/qa.py
 uv run python agent/main.py
 uv run python real_world_use_cases/marketing_content.py
 uv run python real_world_use_cases/social_media_sent.py
+uv run python real_world_use_cases/news_research_summarier.py
+uv run python real_world_use_cases/financial_analysis.py
 ```
 
-The scripts call configured OpenAI and Tavily services and can incur API charges. The multihop example also downloads a sentence-transformer model on first run. The text experiment reads `text/examples.csv` relative to its own file, so it does not depend on a particular machine's folder path.
+The scripts call configured OpenAI and Tavily services and can incur API charges. The news research script performs multiple searches and model evaluations. The multihop example also downloads a sentence-transformer model on first run. The text experiment reads `text/examples.csv` relative to its own file, so it does not depend on a particular machine's folder path. Importing the real-world scripts does not start optimization; run them as scripts to execute their workflows.
 
 ## Notes
 
