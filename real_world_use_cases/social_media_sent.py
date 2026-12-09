@@ -166,17 +166,25 @@ def accuracy(example,pred, trace=None):
     return 1 if pred.sentiment.lower() == example.sentiment.lower() else 0
 
 
-optimizer = BootstrapFewShotWithRandomSearch(
-    metric=accuracy,
-    max_bootstrapped_demos=4,
-    max_labeled_demos=8,
-    num_candidate_programs=10
-)
+def run_optimization():
+    """Compile and save the optimized sentiment classifier."""
 
-optimized_classifier = optimizer.compile(
-    classifier,
-    trainset=trainset,
-    valset=valset
-)
+    optimizer = BootstrapFewShotWithRandomSearch(
+        metric=accuracy,
+        max_bootstrapped_demos=4,
+        max_labeled_demos=8,
+        num_candidate_programs=10,
+    )
 
-optimized_classifier.save("optimized_classifier")
+    optimized_classifier = optimizer.compile(
+        classifier,
+        trainset=trainset,
+        valset=valset,
+    )
+
+    optimized_classifier.save("optimized_classifier.json")
+    return optimized_classifier
+
+
+if __name__ == "__main__":
+    run_optimization()
